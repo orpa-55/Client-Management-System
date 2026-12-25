@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fas fa-briefcase"></i>
+            <span>Client<span>Flow</span></span>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </a>
+            <a href="#" class="nav-link" data-page="clients">
+                <i class="fas fa-users"></i> Clients
+            </a>
+            <a href="#" class="nav-link" data-page="leads">
+                <i class="fas fa-user-plus"></i> Leads
+            </a>
+            <a href="#" class="nav-link" data-page="projects">
+                <i class="fas fa-folder-open"></i> Projects
+            </a>
+            <a href="#" class="nav-link" data-page="tasks">
+                <i class="fas fa-tasks"></i> Tasks
+            </a>
+            <a href="#" class="nav-link" data-page="payments">
+                <i class="fas fa-file-invoice-dollar"></i> Payments
+            </a>
+            <a href="#" class="nav-link" data-page="settings">
+                <i class="fas fa-database"></i> Data Backup
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="storage-info">
+                <i class="fas fa-database"></i>
+                <div>
+                    <strong>Local Database</strong>
+                    <small>Data saved on this device</small>
+                </div>
+            </div>
+            <button class="nav-link" id="themeBtn">
+                <i class="fas fa-moon"></i> Toggle Theme
+            </button>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div class="top-left">
+                <button class="icon-btn mobile-menu" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p id="currentDate"></p>
+                </div>
+            </div>
+            <div class="admin-label">
+                <i class="fas fa-user-circle"></i> Administrator
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
+                <div class="welcome">
+                    <div>
+                        <h2>Welcome to ClientFlow!</h2>
+                        <p>Manage your clients, projects, leads and business activities.</p>
+                    </div>
+                    <i class="fas fa-handshake"></i>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+                        <div><p>Total Clients</p><h2 id="totalClients">0</h2></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-user-plus"></i></div>
+                        <div><p>Active Leads</p><h2 id="totalLeads">0</h2></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fas fa-folder-open"></i></div>
+                        <div><p>Active Projects</p><h2 id="activeProjects">0</h2></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-tasks"></i></div>
+                        <div><p>Pending Tasks</p><h2 id="pendingTasks">0</h2></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red"><i class="fas fa-money-bill-wave"></i></div>
+                        <div><p>Outstanding Amount</p><h2 id="outstandingAmount">0</h2></div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <h3>Recent Clients</h3>
+                            <button class="text-btn" onclick="navigate('clients')">View All</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr><th>Client</th><th>Company</th><th>Email</th><th>Status</th></tr>
+                                </thead>
+                                <tbody id="recentClients"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-heading"><h3>Quick Actions</h3></div>
+                        <div class="quick-actions">
+                            <button onclick="openClientModal()">
+                                <i class="fas fa-user-plus"></i><span>Add Client</span>
+                            </button>
+                            <button onclick="openLeadModal()">
+                                <i class="fas fa-bullseye"></i><span>Add Lead</span>
+                            </button>
+                            <button onclick="openProjectModal()">
+                                <i class="fas fa-folder-plus"></i><span>New Project</span>
+                            </button>
+                            <button onclick="openTaskModal()">
+                                <i class="fas fa-plus-circle"></i><span>Create Task</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CLIENTS -->
+            <section class="page" id="clients">
+                <div class="section-heading">
+                    <div>
+                        <h2>Client Management</h2>
+                        <p>Manage your customer database.</p>
+                    </div>
+                    <button class="primary-btn" onclick="openClientModal()">
+                        <i class="fas fa-plus"></i> Add Client
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <div class="toolbar">
+                        <input type="search" id="clientSearch" placeholder="Search client, company or email...">
+                        <select id="clientFilter">
+                            <option value="">All Status</option>
+                            <option>Active</option>
+                            <option>Inactive</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Client ID</th><th>Name</th><th>Company</th>
+                                    <th>Email</th><th>Phone</th><th>Status</th><th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LEADS -->
+            <section class="page" id="leads">
+                <div class="section-heading">
+                    <div>
+                        <h2>Lead Management</h2>
+                        <p>Track potential clients and sales opportunities.</p>
+                    </div>
+                    <button class="primary-btn" onclick="openLeadModal()">
+                        <i class="fas fa-plus"></i> Add Lead
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <div class="toolbar">
+                        <input id="leadSearch" placeholder="Search lead..." type="search">
+                        <select id="leadFilter">
+                            <option value="">All Status</option>
+                            <option>New</option>
+                            <option>Contacted</option>
+                            <option>Qualified</option>
+                            <option>Converted</option>
+                            <option>Lost</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Lead ID</th><th>Name</th><th>Company</th>
+                                    <th>Email</th><th>Source</th><th>Value</th><th>Status</th><th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leadsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROJECTS -->
+            <section class="page" id="projects">
+                <div class="section-heading">
+                    <div>
+                        <h2>Project Management</h2>
+                        <p>Track client projects and progress.</p>
+                    </div>
+                    <button class="primary-btn" onclick="openProjectModal()">
+                        <i class="fas fa-plus"></i> New Project
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <div class="toolbar">
+                        <input id="projectSearch" placeholder="Search project..." type="search">
+                        <select id="projectFilter">
+                            <option value="">All Status</option>
+                            <option>Planning</option>
+                            <option>In Progress</option>
+                            <option>Completed</option>
+                            <option>On Hold</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Project ID</th><th>Project</th><th>Client</th>
+                                    <th>Budget</th><th>Deadline</th><th>Progress</th><th>Status</th><th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="projectsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TASKS -->
+            <section class="page" id="tasks">
+                <div class="section-heading">
+                    <div>
+                        <h2>Task Management</h2>
+                        <p>Manage daily activities and deadlines.</p>
+                    </div>
+                    <button class="primary-btn" onclick="openTaskModal()">
+                        <i class="fas fa-plus"></i> Add Task
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <div class="toolbar">
+                        <input id="taskSearch" placeholder="Search task..." type="search">
+                        <select id="taskFilter">
+                            <option value="">All Status</option>
+                            <option>Pending</option>
+                            <option>In Progress</option>
+                            <option>Completed</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Task ID</th><th>Task</th><th>Project</th>
+                                    <th>Assigned To</th><th>Deadline</th><th>Priority</th><th>Status</th><th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tasksTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAYMENTS -->
+            <section class="page" id="payments">
+                <div class="section-heading">
+                    <div>
+                        <h2>Payment Management</h2>
+                        <p>Manage invoices and client payments.</p>
+                    </div>
+                    <button class="primary-btn" onclick="openPaymentModal()">
+                        <i class="fas fa-plus"></i> Add Invoice
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <div class="toolbar">
+                        <input id="paymentSearch" placeholder="Search invoice or client..." type="search">
+                        <select id="paymentFilter">
+                            <option value="">All Status</option>
+                            <option>Paid</option>
+                            <option>Partial</option>
+                            <option>Unpaid</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Invoice ID</th><th>Client</th><th>Description</th>
+                                    <th>Amount</th><th>Paid</th><th>Due</th><th>Status</th><th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="page" id="settings">
+                <div class="section-heading">
+                    <h2>Data Management</h2>
+                </div>
+                <div class="panel settings-panel">
+                    <h3>Download Backup</h3>
+                    <p>Save all client and business records in JSON format.</p>
+                    <button class="primary-btn" onclick="exportBackup()">Download Backup</button>
+                    <hr>
+                    <h3>Restore Backup</h3>
+                    <input type="file" id="restoreFile" accept=".json">
+                    <button class="secondary-btn" onclick="restoreBackup()">Restore Data</button>
+                    <hr>
+                    <h3>Export Data</h3>
+                    <button class="secondary-btn" onclick="exportCSV()">Export Payments CSV</button>
+                    <hr>
+                    <h3>Reset Application</h3>
+                    <button class="danger-btn" onclick="clearData()">Clear All Data</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- CLIENT MODAL -->
+<div class="modal" id="clientModal">
+    <div class="modal-box">
+        <div class="modal-heading">
+            <h3 id="clientModalTitle">Add New Client</h3>
+            <button class="close-btn" onclick="closeModal('clientModal')">&times;</button>
+        </div>
+        <form id="clientForm">
+            <input type="hidden" id="editClientId">
+            <div class="form-grid">
+                <label>Client ID<input id="clientId" required></label>
+                <label>Full Name<input id="clientName" required></label>
+                <label>Company<input id="company"></label>
+                <label>Email<input id="clientEmail" type="email" required></label>
+                <label>Phone<input id="clientPhone" required></label>
+                <label>Address<input id="clientAddress"></label>
+                <label>Client Type
+                    <select id="clientType">
+                        <option>Individual</option><option>Business</option>
+                        <option>Corporate</option><option>Other</option>
+                    </select>
+                </label>
+                <label>Status
+                    <select id="clientStatus">
+                        <option>Active</option><option>Inactive</option>
+                    </select>
+                </label>
+            </div>
+            <button class="primary-btn full-btn">Save Client</button>
+        </form>
+    </div>
+</div>
+
+<!-- LEAD MODAL -->
+<div class="modal" id="leadModal">
+    <div class="modal-box">
+        <div class="modal-heading">
+            <h3>Add New Lead</h3>
+            <button class="close-btn" onclick="closeModal('leadModal')">&times;</button>
+        </div>
+        <form id="leadForm">
+            <label>Lead Name<input id="leadName" required></label>
+            <label>Company<input id="leadCompany"></label>
+            <label>Email<input id="leadEmail" type="email"></label>
+            <label>Source
+                <select id="leadSource">
+                    <option>Website</option><option>Social Media</option>
+                    <option>Referral</option><option>Advertisement</option><option>Other</option>
+                </select>
+            </label>
+            <label>Potential Value<input type="number" id="leadValue" min="0" value="0"></label>
+            <label>Status
+                <select id="leadStatus">
+                    <option>New</option><option>Contacted</option>
+                    <option>Qualified</option><option>Converted</option><option>Lost</option>
+                </select>
+            </label>
+            <button class="primary-btn full-btn">Save Lead</button>
+        </form>
+    </div>
+</div>
+
+<!-- PROJECT MODAL -->
+<div class="modal" id="projectModal">
+    <div class="modal-box">
+        <div class="modal-heading">
+            <h3>New Project</h3>
+            <button class="close-btn" onclick="closeModal('projectModal')">&times;</button>
+        </div>
+        <form id="projectForm">
+            <label>Project Name<input id="projectName" required></label>
+            <label>Client<select id="projectClient" required></select></label>
+            <label>Budget<input id="projectBudget" type="number" min="0" required></label>
+            <label>Start Date<input id="projectStart" type="date" required></label>
+            <label>Deadline<input id="projectDeadline" type="date" required></label>
+            <label>Progress (%)<input id="projectProgress" type="number" min="0" max="100" value="0"></label>
+            <label>Status
+                <select id="projectStatus">
+                    <option>Planning</option><option>In Progress</option>
+                    <option>Completed</option><option>On Hold</option>
+                </select>
+            </label>
+            <button class="primary-btn full-btn">Save Project</button>
+        </form>
+    </div>
+</div>
+
+<!-- TASK MODAL -->
+<div class="modal" id="taskModal">
+    <div class="modal-box">
+        <div class="modal-heading">
+            <h3>Create Task</h3>
+            <button class="close-btn" onclick="closeModal('taskModal')">&times;</button>
+        </div>
+        <form id="taskForm">
+            <label>Task Name<input id="taskName" required></label>
+            <label>Project<select id="taskProject" required></select></label>
+            <label>Assigned To<input id="taskAssignee" required></label>
+            <label>Deadline<input id="taskDeadline" type="date" required></label>
+            <label>Priority
+                <select id="taskPriority">
+                    <option>Low</option><option selected>Medium</option><option>High</option>
+                </select>
+            </label>
+            <label>Status
+                <select id="taskStatus">
+                    <option>Pending</option><option>In Progress</option><option>Completed</option>
+                </select>
+            </label>
+            <button class="primary-btn full-btn">Save Task</button>
+        </form>
+    </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal" id="paymentModal">
+    <div class="modal-box">
+        <div class="modal-heading">
+            <h3>Create Invoice</h3>
+            <button class="close-btn" onclick="closeModal('paymentModal')">&times;</button>
+        </div>
+        <form id="paymentForm">
+            <label>Client<select id="paymentClient" required></select></label>
+            <label>Description<input id="paymentDescription" required></label>
+            <label>Total Amount<input id="paymentAmount" type="number" min="0.01" step="0.01" required></label>
+            <label>Paid Amount<input id="paymentPaid" type="number" min="0" step="0.01" value="0" required></label>
+            <label>Invoice Date<input id="paymentDate" type="date" required></label>
+            <button class="primary-btn full-btn">Save Invoice</button>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
